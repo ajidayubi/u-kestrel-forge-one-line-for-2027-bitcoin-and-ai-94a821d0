@@ -30,7 +30,8 @@ def validate(text):
         raise ValueError("entry must not contain control characters")
     if text.encode("utf-8").decode("utf-8") != text:
         raise ValueError("entry must round-trip as UTF-8")
-    for needed in ("65% confident", "Dec 2027", "Bitcoin", "AI-agent"):
+    for needed in ("65% confident", "Dec 2027", "over half",
+                   "stablecoins", "Bitcoin", "AI-agent"):
         if needed not in text:
             raise ValueError("entry is missing: " + needed)
     return text
